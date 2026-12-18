@@ -67,7 +67,7 @@ time-travel-flows-sentinel/
 
 ---
 
-Quick Start
+## Quick Start
 
 ### 1. Install Dependencies
 ```
@@ -77,8 +77,6 @@ pip install -r requirements.txt
 ```
 pytest
 ```
-Report will be generated at reports/time_travel_audit_report.html.
-
 ### ​3. Launch Streamlit Command Dashboard
 ```
 streamlit run dashboard.py
