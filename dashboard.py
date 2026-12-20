@@ -71,17 +71,29 @@ col1, col2 = st.columns([2, 1])
 with col1:
     scenario = st.radio(
         "Select Time-Travel Scenario",
-        options=["Unpaid Cutoff (Day 18 -> SUSPENDED)", "Payment in Grace Window (Day 16 -> ACTIVE_PAID)"],
+        options=[
+            "Unpaid Cutoff (Day 18 -> SUSPENDED)",
+            "Payment in Grace Window (Day 16 -> ACTIVE_PAID)",
+        ],
+        index=None,  # Idi pedithe default ga edi select avvadu
         horizontal=True,
     )
 with col2:
     run_btn = st.button("RUN TIME-TRAVEL SIMULATION", use_container_width=True, type="primary")
 
+if scenario is None:
+    st.info("Select a scenario above and click **RUN TIME-TRAVEL SIMULATION** to start.")
+    st.stop()
+
 simulate_paid = "Payment in Grace Window" in scenario
 
-if run_btn or "timeline" not in st.session_state or st.session_state.get("last_mode") != simulate_paid:
+if run_btn:
     st.session_state["timeline"] = run_subscription_time_travel(simulate_paid)
     st.session_state["last_mode"] = simulate_paid
+
+if "timeline" not in st.session_state:
+    st.info("Click **RUN TIME-TRAVEL SIMULATION** to run the selected scenario.")
+    st.stop()
 
 timeline = st.session_state["timeline"]
 
